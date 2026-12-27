@@ -74,3 +74,23 @@ export function GitHubPage() {
     </div>
   </Section>;
 }
+
+export function ContactPage() {
+  return <Section>
+    <SectionHeading as="h1" eyebrow="Get in touch" title="Contact" description="Have a project, opportunity or question? I’d love to hear from you." />
+    <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
+      {site.email && <Card>
+        <Badge>Email</Badge>
+        <h2 className="mt-4 text-2xl font-semibold">Send me an email</h2>
+        <p className="mt-2 break-words text-muted">{site.email}</p>
+        <div className="mt-5"><ButtonLink href={`mailto:${site.email}`}>Email me</ButtonLink></div>
+      </Card>}
+      {site.githubUsername && <Card>
+        <Badge>GitHub</Badge>
+        <h2 className="mt-4 text-2xl font-semibold">Explore my work</h2>
+        <p className="mt-2 text-muted">Find my repositories and coding projects on GitHub.</p>
+        <a className="mt-5 inline-block font-semibold text-link hover:underline" href={`https://github.com/${site.githubUsername}`} target="_blank" rel="noreferrer">View GitHub profile ↗</a>
+      </Card>}
+    </div>
+  </Section>;
+}

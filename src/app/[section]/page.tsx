@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AboutPage, SkillsPage, CertificatesPage, GitHubPage } from "@/components/portfolio-pages";
+import { AboutPage, SkillsPage, CertificatesPage, GitHubPage, ContactPage } from "@/components/portfolio-pages";
 import { ButtonLink, EmptyState, Section, SectionHeading } from "@/components/ui";
 import { navLinks } from "@/config/site";
 
@@ -19,7 +19,7 @@ async function findLink(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const link = await findLink(params);
-  const built = link && ["/about", "/skills", "/certificates", "/github"].some((path) => path === link.href);
+  const built = link && ["/about", "/skills", "/certificates", "/github", "/contact"].some((path) => path === link.href);
   return { title: link?.label, robots: { index: Boolean(built) } };
 }
 
@@ -30,6 +30,7 @@ export default async function PlaceholderPage({ params }: Props) {
   if (link.href === "/skills") return <SkillsPage />;
   if (link.href === "/certificates") return <CertificatesPage />;
   if (link.href === "/github") return <GitHubPage />;
+  if (link.href === "/contact") return <ContactPage />;
 
   return (
     <Section>
