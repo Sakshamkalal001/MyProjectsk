@@ -8,7 +8,6 @@ import { certificates, skills } from "@/config/portfolio-content";
 const sections = [
   { key: "projects", label: "Projects", singular: "project", description: "Showcase your work and project links." },
   { key: "skills", label: "Skills", singular: "skill", description: "Organize your technologies and abilities." },
-  { key: "journey", label: "Journey", singular: "milestone", description: "Record education and career milestones." },
   { key: "certificates", label: "Certificates", singular: "certificate", description: "Keep track of certifications and credentials." },
   { key: "gallery", label: "Gallery", singular: "photo", description: "Collect photos and their captions." },
   { key: "blog", label: "Blog", singular: "post", description: "Write and organize your articles." },
@@ -26,7 +25,6 @@ const initial: Data = {
   entries: {
     projects: [],
     skills: skills.map((skill, index) => ({ id: `skill-${index}`, title: skill.name, description: skill.description, link: "", status: "Ready" })),
-    journey: [],
     certificates: certificates.map((certificate, index) => ({ id: `certificate-${index}`, title: certificate.title, description: certificate.issuer, link: certificate.image, status: "Ready" })),
     gallery: [], blog: [], resume: [],
   },
