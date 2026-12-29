@@ -4,6 +4,8 @@ export const skills = [
   { name: "HTML", category: "Web development", description: "Structuring web pages with meaningful, semantic markup." },
   { name: "CSS", category: "Web development", description: "Styling layouts and creating responsive web experiences." },
   { name: "JavaScript", category: "Web development", description: "Adding interactivity and dynamic behavior to web pages." },
+  { name: "Git", category: "Version control", description: "Tracking code changes, managing commits and working with branches." },
+  { name: "GitHub", category: "Version control", description: "Hosting repositories, sharing projects and collaborating through pull requests." },
 ];
 
 export const certificates = [
