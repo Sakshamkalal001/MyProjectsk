@@ -25,6 +25,7 @@ export const navLinks = [
   { href: "/skills", label: "Skills" },
   { href: "/projects", label: "Projects" },
   { href: "/github", label: "GitHub" },
+  { href: "/dsa", label: "DSA" },
   { href: "/gallery", label: "Gallery" },
   { href: "/certificates", label: "Certificates" },
   { href: "/blog", label: "Blog" },

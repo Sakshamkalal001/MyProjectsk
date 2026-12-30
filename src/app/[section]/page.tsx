@@ -9,7 +9,7 @@ type Props = { params: Promise<{ section: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return navLinks.filter((link) => link.href !== "/blog").map((link) => ({ section: link.href.slice(1) }));
+  return navLinks.filter((link) => link.href !== "/blog" && link.href !== "/dsa").map((link) => ({ section: link.href.slice(1) }));
 }
 
 async function findLink(params: Props["params"]) {
