@@ -30,7 +30,7 @@ export default async function DsaPage() {
       <h2 className="mt-12 text-2xl font-semibold tracking-tight">By language</h2>
       <p className="mt-2 text-sm text-muted">Each source file counts as one solution. Counts refresh periodically from the repository.</p>
       <div className="mt-5 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map((group) => <article key={group.name} className="rounded-2xl border border-line bg-surface p-5 shadow-soft">
+        {groups.filter((group) => group.name !== "C").map((group) => <article key={group.name} className="rounded-2xl border border-line bg-surface p-5 shadow-soft">
           <Badge>Language</Badge>
           <h3 className="mt-3 text-xl font-semibold">{group.name}</h3>
           <p className="mt-1 text-sm text-muted">
