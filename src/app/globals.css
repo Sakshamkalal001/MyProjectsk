@@ -106,7 +106,109 @@
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
+/* Homepage artwork and portfolio cards */
+.hero-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 30rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 15%, rgb(67 125 255 / 0.16), transparent 49%),
+    radial-gradient(ellipse at 65% 22%, rgb(146 98 255 / 0.12), transparent 42%);
+}
+
+.portrait-frame {
+  position: relative;
+  display: grid;
+  width: 15rem;
+  height: 15rem;
+  place-items: center;
+}
+
+.portrait-orbit {
+  position: absolute;
+  inset: 0.3rem;
+  border: 1px dashed rgb(83 123 235 / 0.5);
+  border-radius: 50%;
+  animation: orbit-turn 35s linear infinite;
+}
+
+.portrait-orbit::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #6287f7;
+  box-shadow: 0 0 15px rgb(98 135 247 / 0.6);
+}
+
+.portrait-tag {
+  position: absolute;
+  z-index: 11;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  color: var(--link);
+  font: 600 0.8rem ui-monospace, monospace;
+  box-shadow: var(--shadow);
+}
+
+.portrait-tag-left { left: 0; top: 28%; transform: rotate(-9deg); }
+.portrait-tag-right { right: 0; bottom: 22%; transform: rotate(9deg); }
+
+.hero-headline {
+  background: linear-gradient(110deg, var(--fg) 20%, #3565c9 58%, #7950c4 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dark .hero-headline {
+  background-image: linear-gradient(110deg, #f5f5f7 20%, #8eb4ff 58%, #c6a7ff 100%);
+}
+
+.highlight-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgb(83 123 235 / 0.4);
+}
+
+.highlight-blue { --card-color: 65 125 245; }
+.highlight-violet { --card-color: 145 92 235; }
+.highlight-teal { --card-color: 18 160 151; }
+.highlight-amber { --card-color: 218 145 42; }
+
+.highlight-icon {
+  background: rgb(var(--card-color) / 0.14);
+  color: rgb(var(--card-color));
+}
+
+.highlight-decoration {
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--card-color) / 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+@keyframes orbit-turn {
+  to { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .portrait-orbit { animation: none; }
+  .highlight-card:hover { transform: none; }
   html {
     scroll-behavior: auto;
   }
